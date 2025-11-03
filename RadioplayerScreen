@@ -1,0 +1,14 @@
+// screens/RadioPlayerScreen.js
+import React from "react";
+import { useRadio } from "../context/RadioContext";
+import LocalPlayer from "../components/LocalPlayer";
+import YouTubePlayer from "../components/YouTubePlayer";
+
+export default function RadioPlayerScreen({ navigation }) {
+  const { source } = useRadio();
+  return source === "LOCAL" ? (
+    <LocalPlayer navigation={navigation} />
+  ) : (
+    <YouTubePlayer navigation={navigation} />
+  );
+}
